@@ -114,5 +114,6 @@
         </service>
         <provider android:name="com.stradaos.launcher.ApkProvider" android:authorities="${applicationId}.apk"
             android:exported="false" android:grantUriPermissions="true"/>
-    <activity android:name="com.stradaos.launcher.AmapFloat$Toggle" android:label="高德悬浮地图" android:exported="true" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity><service android:name="com.stradaos.launcher.AmapFloat$Svc" android:exported="false"/><receiver android:name="com.stradaos.launcher.AmapFloat$Receiver" android:exported="true"><intent-filter><action android:name="AUTONAVI_STANDARD_BROADCAST_SEND"/></intent-filter></receiver></application>
+    <service android:name="com.stradaos.launcher.AmapFloat$Svc" android:exported="false"/><receiver android:name="com.stradaos.launcher.AmapFloat$Receiver" android:exported="true"><intent-filter><action android:name="AUTONAVI_STANDARD_BROADCAST_SEND"/></intent-filter></receiver></application>
+
 </manifest>
