@@ -24,7 +24,7 @@ public class I18n {
     static final String[] CODES = {"es", "en", "pt", "it", "de", "ms", "ar", "tr", "fr", "zh", "hu", "pl", "ru", "ja"};
     static final String[] NAMES = {"Español", "English", "Português", "Italiano", "Deutsch", "Melayu", "العربية", "Türkçe", "Français", "中文", "Magyar", "Polski", "Русский", "日本語"};
 
-    static String lang = "es";
+    static String lang = "zh";
     static Locale loc = new Locale("es", "CO");
     /** Locale de los números: en árabe se usan dígitos latinos (0-9), no ٠-٩. */
     static Locale num = loc;
@@ -46,7 +46,7 @@ public class I18n {
     static String pref(SharedPreferences p) {
         String v = p.getString("lang", null);
         if (v == null) {
-            v = p.getBoolean("setup_done", false) ? "es" : "auto";
+            v = "zh"; // 逍客车机默认中文
             p.edit().putString("lang", v).apply();
         }
         return v;
