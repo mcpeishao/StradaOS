@@ -2205,6 +2205,7 @@ public class Main extends Activity {
         // vertical con solo la tarjeta del vehículo: flota encima del mapa
         if (!premium && vertical && showCar && !showPlayer && carCard != null) carCard.bringToFront();
 
+        embedHomeAmap();
         drawer = null;
         settingsView = null;
         updateClock();
@@ -2224,6 +2225,15 @@ public class Main extends Activity {
      * mapa (lo que sobra), fila de tarjetas y barra de botones.
      */
     /** El diseño vertical cabe si la pantalla es casi cuadrada o más alta que ancha. */
+    /** Home picture-in-picture Gaode map: embedded in the home map area, auto cruise + light countdown. */
+    private void embedHomeAmap() {
+        try {
+            HomeAmapPanel panel = new HomeAmapPanel(this);
+            if (mapW > 80 && mapH > 80) place(board, panel, mapX, mapY, mapW, mapH);
+            else place(board, panel, 312, 76, 400, 320);
+        } catch (Throwable ignored) {}
+    }
+
     private static boolean canVertical(int W, int H) { return H >= W * 0.95f; }
     private int boxW, boxH;
     private boolean shortVertical;
